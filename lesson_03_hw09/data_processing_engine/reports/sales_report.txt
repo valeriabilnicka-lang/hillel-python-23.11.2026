@@ -1,0 +1,15 @@
+========== SALES ANALYTICS ==========
+Total sales: 113
+Total revenue: 30024.00
+Average check: 400.32
+
+Most popular product: USB Cable
+Highest revenue category: Electronics
+
+Top 5 products:
+1. Smartphone - 8000.00
+2. Headphones - 7800.00
+3. Office Chair - 4125.00
+4. Monitor - 3250.00
+5. Laptop - 2000.00
+=====================================
