@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Тури — ТурЛенд{% endblock %}
+
+{% block content %}
+    <h2>Наші тури та активності</h2>
+
+    <!-- Цикл Jinja2: для кожного туру зі списку tours створюємо картку -->
+    {% for tour in tours %}
+        <div class="card">
+            <h3>{{ tour.title }}</h3>
+            <p><b>Місто:</b> {{ tour.city }}</p>
+            <p>{{ tour.description }}</p>
+            <p><b>Ціна:</b> {{ tour.price }} грн</p>
+            <p><b>Дата:</b> {{ tour.date }}</p>
+        </div>
+    {% endfor %}
+
+    <p><a class="button" href="{{ url_for('booking') }}">Забронювати</a></p>
+{% endblock %}

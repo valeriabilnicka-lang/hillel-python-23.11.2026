@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    color: #222;
+}
+
+nav a {
+    margin-right: 15px;
+}
+
+.card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+}
+
+.button {
+    display: inline-block;
+    background: #2e7d32;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+form label {
+    display: block;
+    margin-top: 10px;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 6px;
+    margin-top: 4px;
+}
+
+form button {
+    margin-top: 15px;
+    padding: 8px 16px;
+}
+
+.success {
+    background: #e8f5e9;
+    border: 1px solid #2e7d32;
+    border-radius: 8px;
+    padding: 10px 15px;
+}
+
+footer {
+    margin-top: 40px;
+    color: #777;
+}

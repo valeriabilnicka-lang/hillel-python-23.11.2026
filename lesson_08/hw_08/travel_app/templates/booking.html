@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Бронювання — ТурЛенд{% endblock %}
+
+{% block content %}
+    <h2>Бронювання туру</h2>
+
+    {% if success %}
+        <!-- Цей блок показується тільки після відправки форми -->
+        <div class="success">
+            <p>Дякуємо, {{ name }}! Вашу заявку прийнято.</p>
+            <p>Тур: <b>{{ tour }}</b>, кількість людей: <b>{{ people }}</b>.</p>
+            <p>Ми надішлемо підтвердження на {{ email }}.</p>
+        </div>
+        <p><a href="{{ url_for('booking') }}">Залишити ще одну заявку</a></p>
+    {% else %}
+        <!-- method="POST" - дані відправляються на цей самий адрес /booking -->
+        <form method="POST">
+            <label for="name">Ім'я:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="tour">Назва туру:</label>
+            <select id="tour" name="tour" required>
+                {% for tour in tours %}
+                    <option value="{{ tour.title }}">{{ tour.title }} ({{ tour.city }})</option>
+                {% endfor %}
+            </select>
+
+            <label for="people">Кількість людей:</label>
+            <input type="number" id="people" name="people" min="1" max="20" value="1" required>
+
+            <button type="submit">Надіслати заявку</button>
+        </form>
+    {% endif %}
+{% endblock %}
