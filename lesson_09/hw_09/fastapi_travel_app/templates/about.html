@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Про нас — ТурЛенд</title>
+</head>
+<body>
+    <h1>Про нас</h1>
+    <p>
+        ТурЛенд — невелика команда гідів і організаторів, які люблять показувати
+        Україну з несподіваних боків: від кавових прогулянок до походів у гори.
+    </p>
+    <p>Email: info@turland.example</p>
+
+    <ul>
+        <li><a href="{{ url_for('index') }}">Головна</a></li>
+        <li><a href="{{ url_for('tours_page') }}">Список турів</a></li>
+        <li><a href="{{ url_for('booking_form') }}">Бронювання</a></li>
+    </ul>
+</body>
+</html>

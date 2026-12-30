@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ТурЛенд — головна</title>
+</head>
+<body>
+    <h1>ТурЛенд</h1>
+    <p>
+        Екскурсії, майстер-класи та активний відпочинок у різних містах України.
+        Обирайте активність і бронюйте місце онлайн.
+    </p>
+
+    <!-- url_for('назва_функції') будує посилання на маршрут -->
+    <ul>
+        <li><a href="{{ url_for('tours_page') }}">Список турів</a></li>
+        <li><a href="{{ url_for('booking_form') }}">Бронювання</a></li>
+        <li><a href="{{ url_for('about') }}">Про нас</a></li>
+    </ul>
+</body>
+</html>

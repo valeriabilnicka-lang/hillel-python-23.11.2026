@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Бронювання — ТурЛенд</title>
+</head>
+<body>
+    <h1>Бронювання туру</h1>
+    <p><a href="{{ url_for('index') }}">← На головну</a></p>
+
+    {% if success %}
+        <!-- Показується тільки після відправки форми -->
+        <h2>Дякуємо, {{ name }}! Вашу заявку прийнято.</h2>
+        <p>Тур: <b>{{ tour }}</b></p>
+        <p>Кількість людей: <b>{{ people }}</b></p>
+        <p>Підтвердження надішлемо на {{ email }}.</p>
+        <p><a href="{{ url_for('booking_form') }}">Залишити ще одну заявку</a></p>
+    {% else %}
+        <!-- action вказує, куди відправити форму; method="post" - POST-запит -->
+        <form action="{{ url_for('booking_submit') }}" method="post">
+            <p>
+                <label for="name">Ім'я:</label><br>
+                <input type="text" id="name" name="name" required>
+            </p>
+            <p>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" required>
+            </p>
+            <p>
+                <label for="tour">Назва туру:</label><br>
+                <select id="tour" name="tour" required>
+                    {% for tour in tours %}
+                        <option value="{{ tour.title }}">{{ tour.title }} ({{ tour.city }})</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <p>
+                <label for="people">Кількість людей:</label><br>
+                <input type="number" id="people" name="people" min="1" max="20" value="1" required>
+            </p>
+            <button type="submit">Надіслати заявку</button>
+        </form>
+    {% endif %}
+</body>
+</html>
